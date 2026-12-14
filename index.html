@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111116" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Mesa: παιχνίδι λέξεων για παρέες, με ένα κινητό στη μέση του τραπεζιού. Υποστήριξη και επικοινωνία. A word game for friends around one phone: support and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='1.5' fill='%23FF6B1A'/%3E%3Cpath d='M0 2.5h8M0 5h8' stroke='%23fff'/%3E%3C/svg%3E">
+<title>Mesa · Υποστήριξη · Support</title>
+<style>
+/* Mesa site pages (support, privacy). Same tokens and type as web/key/index.html. impeccable-disable repeating-stripes-gradient: the stripes are the card-kind patterns */
+:root{--or:#FF6B1A;--pu:#6A3FD1;--fix:#15151B;--gr:#F4F4F6;--paper:#FFF;--edge:#CDCED6;--ink:#15151B;--ink2:#5B5C68;--ne:#DCDDE3;--dot:#858795;--trap:#15151B;--ctl:#E9EAEE;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--gr:#111116;--paper:#1D1D24;--edge:#30313B;--ink:#F2F2F5;--ink2:#A3A4B0;--ne:#3A3B45;--dot:#9A9CAA;--trap:#0B0B0F;--ctl:#26262E}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--gr);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+::selection{background:var(--or);color:var(--fix)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cond{font-weight:800;font-stretch:75%;line-height:1.05}
+.pad{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.col{max-width:40rem;margin:0 auto}
+a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:3px}
+a:active{opacity:.6}
+
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:6px}
+.brand{display:block;border-radius:6px;text-decoration:none}
+.langs{display:flex;gap:8px}
+.langs a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;background:var(--ctl);font-size:15px;font-weight:700;text-decoration:none}
+
+/* The four card kinds as the wordmark: orange bands, purple rings, neutral dots, trap hazard lines */
+.mk{--p:6px;--sh:15px;--r:4px;--rule:1.5px;display:grid;grid-template-columns:repeat(4,31px);grid-auto-rows:42px;gap:4px}
+.mk i{font-style:normal}
+.c{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r);font-weight:800;line-height:1}
+.c .f{flex:1}
+.c .s{display:flex;align-items:center;justify-content:center;height:var(--sh);border-top:var(--rule) solid var(--paper);font-size:11px}
+.k0 .f{background:repeating-linear-gradient(180deg,var(--or) 0 calc(var(--p)*.64),var(--paper) 0 var(--p))}
+.k1 .f{background:repeating-radial-gradient(circle,var(--pu) 0 calc(var(--p)*.6),var(--paper) 0 var(--p))}
+.k2 .f{--q:calc(var(--p)*.74);background:radial-gradient(circle,var(--dot) 0 calc(var(--q)*.21),transparent calc(var(--q)*.21 + .6px)) center/var(--q) var(--q),var(--ne)}
+.k3 .f{--hz:transparent 0 calc(var(--p)*.55),#fff 0 var(--p);background:repeating-linear-gradient(45deg,var(--hz)) 0 0/50% 50% no-repeat,repeating-linear-gradient(-45deg,var(--hz)) 100% 0/50% 50% no-repeat,repeating-linear-gradient(135deg,var(--hz)) 0 100%/50% 50% no-repeat,repeating-linear-gradient(225deg,var(--hz)) 100% 100%/50% 50% no-repeat,var(--trap)}
+.k0 .s{background:var(--or);color:var(--fix)}
+.k1 .s{background:var(--pu);color:#fff}
+.k2 .s{background:var(--ne);color:var(--ink)}
+.k3 .s{background:var(--trap);color:#fff}
+
+article{padding-top:28px;padding-bottom:8px;scroll-margin-top:8px}
+h1{font-size:40px;letter-spacing:.005em;text-wrap:balance}
+h2{font-size:25px;margin-top:34px;text-wrap:balance}
+h3{font-size:17px;margin-top:22px}
+p,li{margin-top:10px;text-wrap:pretty}
+ul,ol{padding-left:1.3em}
+li::marker{color:var(--ink2)}
+ol li::marker{font-weight:800;color:var(--ink)}
+h3+p{margin-top:4px;color:var(--ink2)}
+.lead{margin-top:14px;font-size:21px;line-height:1.35;font-weight:650}
+.meta{margin-top:10px;font-size:15px;color:var(--ink2)}
+.note{font-size:15px;color:var(--ink2)}
+.card{margin-top:14px;padding:4px 18px 16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--edge)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;letter-spacing:.04em}
+/* Between the two languages: the orange team's bands, as the key page's frame band */
+.band{height:18px;margin:40px 0 0;background:repeating-linear-gradient(180deg,var(--or) 0 5.8px,var(--gr) 0 9px)}
+.foot{margin-top:44px;padding-top:18px;padding-bottom:max(28px,env(safe-area-inset-bottom));border-top:1px solid var(--edge);font-size:15px;color:var(--ink2)}
+.foot p{margin-top:6px}
+/* The footer's links are set apart by drawn dots, not a «·» glyph (DESIGN.md, Don'ts) */
+.sep{display:inline-block;width:4px;height:4px;margin:0 .6em;border-radius:50%;background:var(--ink2);vertical-align:middle}
+@media (min-width:700px){h1{font-size:52px}h2{font-size:28px}.lead{font-size:23px}}
+@media (max-width:359px){.langs a{padding:0 12px}.mk{grid-template-columns:repeat(4,27px);grid-auto-rows:38px;gap:3px}}
+</style>
+</head>
+<body id="top">
+<header class="head pad col">
+<a class="brand" href="./" aria-label="Mesa"><span class="mk" aria-hidden="true"><i class="c k0"><b class="f"></b><b class="s">M</b></i><i class="c k1"><b class="f"></b><b class="s">E</b></i><i class="c k2"><b class="f"></b><b class="s">S</b></i><i class="c k3"><b class="f"></b><b class="s">A</b></i></span></a>
+<nav class="langs" aria-label="Γλώσσα · Language"><a href="#top" lang="el" hreflang="el">Ελληνικά</a><a href="#en" lang="en" hreflang="en">English</a></nav>
+</header>
+<main>
+<article class="pad col" id="el" lang="el">
+<h1 class="cond">Mesa</h1>
+<p class="lead">Παιχνίδι λέξεων για παρέες, με ένα κινητό στη μέση του τραπεζιού.</p>
+
+<h2 class="cond" id="el-what">Τι είναι</h2>
+<p>Δύο ομάδες, 25 λέξεις, ένα κινητό στη μέση. Κάθε ομάδα έχει έναν αρχηγό, που ξέρει ποιες κάρτες είναι της ομάδας του. Στη σειρά του λέει φωναχτά μία λέξη κι έναν αριθμό, και οι συμπαίκτες του ανοίγουν τις κάρτες που νομίζουν ότι εννοεί. Όλοι αποφεύγουν την παγίδα. Η εφαρμογή κρατάει το ταμπλό, το κλειδί, τη σειρά και το σκορ· όλα τα άλλα λέγονται στο τραπέζι.</p>
+
+<h2 class="cond" id="el-key">Πώς βλέπουν οι αρχηγοί το κλειδί</h2>
+<ol>
+<li>Στο ταμπλό πατήστε «QR». Οι αρχηγοί σκανάρουν το «QR για αρχηγούς» με την κάμερα του κινητού τους.</li>
+<li>Η σελίδα ανοίγει με το κλειδί κρυμμένο. Ο αρχηγός γυρνάει το κινητό προς το μέρος του και πατάει «Πάτα για να δεις το κλειδί».</li>
+<li>Το όνομα του ταμπλό στη σελίδα (π.χ. <span class="mono">K7QM</span>) πρέπει να είναι ίδιο με αυτό κάτω από τις κάρτες. Κάθε νέο ταμπλό έχει νέο κλειδί: σκανάρετε ξανά.</li>
+</ol>
+<p>Το ταμπλό είναι μέσα στο ίδιο το QR, στο κομμάτι του συνδέσμου μετά το «#», που δεν φτάνει ποτέ σε διακομιστή. Η σελίδα το διαβάζει μέσα στο κινητό και δεν στέλνει τίποτα. Για να ανοίξει η σελίδα, το κινητό του αρχηγού θέλει σύνδεση· η εφαρμογή Mesa όχι.</p>
+<p>Χωρίς σήμα ή χωρίς κινητό; Στο ταμπλό πατήστε «Δείξε το κλειδί», γυρίστε την οθόνη προς τον αρχηγό και κρατήστε πατημένο.</p>
+
+<h2 class="cond" id="el-faq">Συχνές ερωτήσεις</h2>
+<h3>Η σελίδα γράφει «Το QR δεν διαβάστηκε σωστά».</h3>
+<p>Σκανάρετε ξανά, από πιο κοντά. Όσο είναι ανοιχτό το QR, η οθόνη του κινητού στο τραπέζι ανεβαίνει στη μέγιστη φωτεινότητα.</p>
+<h3>Με την τηλεόραση, το κλειδί δεν ανοίγει.</h3>
+<p>Είναι επίτηδες. Όσο η οθόνη προβάλλεται (AirPlay, καλώδιο) ή καταγράφεται, το Mesa κρύβει το κλειδί, γιατί την τηλεόραση τη βλέπουν όλοι. Οι αρχηγοί σκανάρουν το QR πριν ξεκινήσει η προβολή, ή τη σταματάτε για λίγο.</p>
+<h3>Υπάρχουν λέξεις στα αγγλικά;</h3>
+<p>Προς το παρόν το Mesa έχει ένα πακέτο 400 ελληνικών λέξεων. Τα μενού και οι κανόνες είναι στα ελληνικά και στα αγγλικά.</p>
+<h3>Πού αποθηκεύεται το παιχνίδι;</h3>
+<p>Μόνο στη συσκευή. Αν η εφαρμογή κλείσει κατά λάθος, συνεχίζει με το ίδιο ταμπλό και το ίδιο κλειδί, οπότε τα QR που σκανάρατε ισχύουν ακόμα.</p>
+
+<h2 class="cond" id="el-privacy">Απόρρητο</h2>
+<p>Το Mesa δεν συλλέγει δεδομένα και δεν συνδέεται στο ίντερνετ. Διαβάστε την <a href="privacy-policy.html">πολιτική απορρήτου</a>.</p>
+
+<h2 class="cond" id="el-contact">Επικοινωνία</h2>
+<div class="card">
+<p>Για ερωτήσεις, ιδέες ή κάποιο πρόβλημα, ανοίξτε ένα <a href="https://github.com/prasinosdavid/mesa/issues">ζήτημα («<span lang="en">New issue</span>») στο GitHub</a>. Θα σας απαντήσουμε εκεί.</p>
+<p>Θα χρειαστείτε έναν δωρεάν λογαριασμό GitHub. Ό,τι γράφετε εκεί είναι δημόσιο, οπότε μη γράφετε προσωπικά στοιχεία.</p>
+</div>
+</article>
+
+<div class="band" aria-hidden="true"></div>
+
+<article class="pad col" id="en" lang="en">
+<h1 class="cond">Mesa</h1>
+<p class="lead">A word game for friends, played on one phone in the middle of the table.</p>
+
+<h2 class="cond" id="en-what">What it is</h2>
+<p>Two teams, 25 words, one phone in the middle. Each team has a clue-giver who knows which cards are their team’s. On their turn they say one word and a number out loud, and their teammates open the cards they think it means. Everyone stays clear of the trap. The app keeps the board, the key, whose turn it is and the score; everything else is said at the table. The words on the cards are Greek.</p>
+
+<h2 class="cond" id="en-key">How clue-givers see the key</h2>
+<ol>
+<li>On the board, tap “QR”. Clue-givers scan the “Clue-giver QR” with their phone’s camera.</li>
+<li>The key page opens covered. The clue-giver turns the phone towards themselves and taps “Tap to see the key”.</li>
+<li>The board ID on the page (like <span class="mono">K7QM</span>) must match the one under the cards. Every new board has a new key: scan again.</li>
+</ol>
+<p>The board is inside the QR itself, in the part of the link after the “#”, which never reaches a server. The page reads it on the phone and sends nothing. The clue-giver’s phone needs a connection to open the page; the Mesa app doesn’t.</p>
+<p>No signal, or no phone? On the board, tap “Show key”, turn the screen towards the clue-giver and press and hold.</p>
+
+<h2 class="cond" id="en-faq">Questions</h2>
+<h3>The page says “The QR didn’t scan correctly”.</h3>
+<p>Scan it again, from closer. While the QR is open, the screen of the phone on the table goes to full brightness.</p>
+<h3>With a TV, the key won’t open.</h3>
+<p>That’s on purpose. While the screen is mirrored (AirPlay, cable) or recorded, Mesa hides the key, because everyone can see the TV. Clue-givers scan the QR before mirroring starts, or you pause it for a moment.</p>
+<h3>Are there English words?</h3>
+<p>For now Mesa has one pack of 400 Greek words. Menus and rules are in Greek and English.</p>
+<h3>Where is the game saved?</h3>
+<p>Only on the device. If the app closes by accident, it picks up with the same board and the same key, so the QR you scanned still works.</p>
+
+<h2 class="cond" id="en-privacy">Privacy</h2>
+<p>Mesa collects no data and never connects to the internet. Read the <a href="privacy-policy.html#en">privacy policy</a>.</p>
+
+<h2 class="cond" id="en-contact">Contact</h2>
+<div class="card">
+<p>For questions, ideas or a problem, open an <a href="https://github.com/prasinosdavid/mesa/issues">issue on GitHub</a>. We’ll answer there.</p>
+<p>You’ll need a free GitHub account. What you write there is public, so leave out personal details.</p>
+</div>
+</article>
+</main>
+<footer class="foot pad col">
+<p>Mesa<span class="sep" aria-hidden="true"></span><a href="privacy-policy.html" lang="el">Πολιτική απορρήτου</a><span class="sep" aria-hidden="true"></span><a href="privacy-policy.html#en" lang="en">Privacy Policy</a></p>
+</footer>
+</body>
+</html>

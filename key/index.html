@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111116" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' rx='1.5' fill='%23FF6B1A'/%3E%3Cpath d='M0 2.5h8M0 5h8' stroke='%23fff'/%3E%3C/svg%3E">
+<title>Mesa</title>
+<style>
+/* Mesa key page. impeccable-disable repeating-stripes-gradient: the stripes are the card-kind patterns */
+:root{--or:#FF6B1A;--pu:#6A3FD1;--fix:#15151B;--gr:#F4F4F6;--paper:#FFF;--edge:#CDCED6;--ink:#15151B;--ink2:#5B5C68;--ne:#DCDDE3;--dot:#858795;--trap:#15151B;--ctl:#E9EAEE;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--gr:#111116;--paper:#1D1D24;--edge:#30313B;--ink:#F2F2F5;--ink2:#A3A4B0;--ne:#3A3B45;--dot:#9A9CAA;--trap:#0B0B0F;--ctl:#26262E}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--gr);color:var(--ink);font:15px/1.35 system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--or);color:var(--fix)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg{display:block;flex:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.6}
+.cond{font-weight:800;font-stretch:75%;line-height:1.05}
+
+.app{min-height:100dvh;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+.pad{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+h1{font-size:22px;letter-spacing:.005em}
+.rot{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:22px;background:var(--ctl);font-weight:700;line-height:1}
+.rot[aria-pressed=true]{background:var(--ink);color:var(--gr)}
+.idr{display:flex;align-items:center;gap:14px;margin-top:4px}
+.bid{font:700 42px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;white-space:nowrap}
+.hint,.note{font-size:13px;line-height:1.3;color:var(--ink2)}
+.hint{max-width:19em;text-wrap:balance}
+
+.starts{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-top:12px}
+.t0{background:var(--or);color:var(--fix)}
+.t1{background:var(--pu);color:#fff}
+.starts .cond{font-size:27px;white-space:nowrap}
+.starts .cond span{font-weight:500}
+.pill{display:flex;align-items:center;gap:7px;height:38px;padding:0 11px 0 9px;border-radius:10px;background:var(--fix);color:#fff;white-space:nowrap}
+.pill b{font-size:24px;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}
+.pill span{font-size:14px;font-weight:600}
+.pill .sw{box-shadow:0 0 0 1.5px #fff}
+
+.stage{position:relative;flex:1 1 0;min-height:0}
+.board{position:absolute;inset:0 0 auto;margin:0 auto;padding:var(--by) var(--bx)}
+/* 180°: positions turn with the table, each card turns back so its word stays upright */
+.board,.c{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.board.flip{transform:rotate(180deg)}
+.flip .c{transform:rotate(-180deg)}
+.still *{transition:none}
+.band.t0{background:repeating-linear-gradient(180deg,var(--or) 0 calc(var(--bp)*.64),var(--gr) 0 var(--bp))}
+.band.t1{background:repeating-radial-gradient(circle,var(--pu) 0 calc(var(--bp)*.62),var(--gr) 0 var(--bp))}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(5,var(--cw));grid-auto-rows:var(--ch);gap:var(--gap);padding:var(--pd);background:var(--gr)}
+.c{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r);font-weight:800;line-height:1;white-space:nowrap}
+.w{display:block}
+.c .f{flex:1}
+.c .s{display:flex;align-items:center;justify-content:center;height:var(--sh);border-top:var(--rule) solid var(--paper)}
+.plain .c{align-items:center;justify-content:center;background:var(--paper);box-shadow:inset 0 0 0 1px var(--edge)}
+
+/* Kinds: orange bands, purple rings, neutral dots, trap hazard lines */
+.k0 .f,.sw.k0{background:repeating-linear-gradient(180deg,var(--or) 0 calc(var(--p)*.64),var(--paper) 0 var(--p))}
+.k1 .f,.sw.k1{background:repeating-radial-gradient(circle,var(--pu) 0 calc(var(--p)*.6),var(--paper) 0 var(--p))}
+.k2 .f,.sw.k2{--q:calc(var(--p)*.74);background:radial-gradient(circle,var(--dot) 0 calc(var(--q)*.21),transparent calc(var(--q)*.21 + .6px)) center/var(--q) var(--q),var(--ne)}
+.k3 .f,.sw.k3{--hz:transparent 0 calc(var(--p)*.55),#fff 0 var(--p);background:repeating-linear-gradient(45deg,var(--hz)) 0 0/50% 50% no-repeat,repeating-linear-gradient(-45deg,var(--hz)) 100% 0/50% 50% no-repeat,repeating-linear-gradient(135deg,var(--hz)) 0 100%/50% 50% no-repeat,repeating-linear-gradient(225deg,var(--hz)) 100% 100%/50% 50% no-repeat,var(--trap)}
+.k0 .s{background:var(--or);color:var(--fix)}
+.k1 .s{background:var(--pu);color:#fff}
+.k2 .s{background:var(--ne);color:var(--ink)}
+.k3 .s{background:var(--trap);color:#fff}
+.sw{--p:4.5px;display:inline-block;flex:none;width:15px;height:15px;border-radius:3px;box-shadow:0 0 0 1px var(--edge)}
+
+.foot{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.lg{list-style:none;display:grid;grid-template-columns:repeat(2,max-content);gap:6px 24px;font-size:13px;font-weight:600;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.note{display:flex;align-items:center;gap:8px}
+.bm .stage{margin-top:12px}
+@media (min-width:430px){.lg{grid-template-columns:repeat(4,max-content);gap:6px 16px}}
+
+.msg{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:30em;margin:0 auto;padding-block:24px}
+.mk{--p:8px;--sh:22px;--r:5px;--rule:2px;display:grid;grid-template-columns:repeat(4,52px);grid-auto-rows:68px;gap:5px;margin-bottom:10px}
+.mk i{font-style:normal}.mk .s{font-size:15px}
+.msg h1{font-size:34px;text-wrap:balance}
+.msg p{font-size:17px;line-height:1.4;color:var(--ink2);max-width:24em;text-wrap:pretty}
+.btn{align-self:flex-start;height:50px;padding:0 22px;margin-top:6px;border-radius:14px;background:var(--ink);color:var(--gr);font-size:17px;font-weight:700}
+
+/* The key mode's cover (see cover()). The board ID sits in the top row, where the app's key cover
+   has it, not as a label over the heading; the auto margins centre the rest in the space below it. */
+.gd{padding-top:max(10px,env(safe-area-inset-top))}
+.gid{display:flex;align-items:baseline;gap:8px;padding-top:10px;margin-bottom:auto;font-size:15px;font-weight:600;color:var(--ink2)}
+.gd .tap{margin-bottom:auto}
+.gid b{font:700 24px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;color:var(--ink)}
+.gst{display:flex;align-items:center;gap:8px;min-height:24px;font-size:15px;font-weight:600;color:var(--ink2)}
+.tap{display:flex;align-items:center;gap:12px;width:100%;min-height:92px;margin-top:10px;padding:14px 20px;border-radius:18px;background:var(--ink);color:var(--gr);font-size:18px;font-weight:700;line-height:1.25;text-align:left}
+.gst svg{width:20px;height:20px}.tap svg{width:28px;height:28px}
+@media (min-width:700px) and (min-height:700px){.gd h1{font-size:44px}.gd p{font-size:20px}.tap{min-height:112px;font-size:21px}}
+
+#ms{position:absolute;left:-9999px;top:0;visibility:hidden;font-weight:800;line-height:1;white-space:nowrap}
+#ms span{display:inline-block}
+
+/* Landscape: facts in a side column, the board fills the rest */
+@media (min-aspect-ratio:6/5){
+.app{height:100dvh;display:grid;grid-template-columns:minmax(220px,min(360px,40%)) 1fr;grid-template-rows:auto auto auto 1fr;column-gap:max(16px,2vw);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.app>.pad{padding-left:0;padding-right:0}
+.top{grid-area:1/1}.idr{grid-area:2/1;flex-direction:column;align-items:flex-start;gap:6px}.starts{grid-area:3/1}.foot{grid-area:4/1;align-self:end}
+.stage{grid-area:1/2/5/3}
+.board{inset:0;margin:auto}
+.app>.starts{flex-wrap:wrap;padding:8px 10px 8px 14px;border-radius:10px}
+.lg{grid-template-columns:repeat(2,max-content)}
+.bid{font-size:38px}
+}
+@media (min-aspect-ratio:6/5) and (max-height:420px){h1{font-size:18px}.rot{padding:0 8px}.idr{margin-top:0;gap:2px}.bid{font-size:30px}.hint,.note,.lg{font-size:12px}.app>.starts{min-height:0;margin-top:8px;padding:6px 8px 6px 12px;gap:4px 10px}.starts .cond{font-size:21px}.pill{height:30px}.pill b{font-size:19px}.pill span{font-size:13px}.foot{gap:5px;padding-top:8px}.lg{gap:4px 16px}}
+@media (min-width:700px) and (min-height:700px){h1{font-size:28px}.bid{font-size:56px}.hint,.note,.lg{font-size:15px}.starts{min-height:68px}.starts .cond{font-size:36px}.pill{height:46px}.pill b{font-size:30px}.pill span{font-size:16px}.sw{width:18px;height:18px}}
+@media (max-width:389px){.idr{margin-top:0}.bid{font-size:32px}.starts{min-height:48px;margin-top:8px}.starts .cond{font-size:23px}.pill{padding:0 9px 0 8px;gap:6px}.pill b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.board,.c{transition:none}}
+</style>
+</head>
+<body>
+<main class="app still" id="app" hidden>
+<div class="top pad">
+<h1 class="cond" id="h" tabindex="-1"></h1>
+<button class="rot" id="rot" type="button" aria-pressed="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10a7 7 0 0 1 12.6-2.2M18.5 3.5v4.6h-4.6M18.5 14a7 7 0 0 1-12.6 2.2M5.5 20.5v-4.6h4.6"/></svg><span aria-hidden="true">180°</span>
+</button>
+</div>
+<div class="idr pad">
+<p class="bid"><span class="vh" id="idl"></span><span id="bid"></span></p>
+<p class="hint" id="hint"></p>
+</div>
+<div class="starts pad" id="starts">
+<p class="cond" id="st"></p>
+<p class="pill" id="pill"><i class="sw" id="psw"></i><b>9</b><span id="pc"></span></p>
+</div>
+<div class="stage" id="stage">
+<div class="board" id="board"><ol class="grid" id="grid"></ol></div>
+</div>
+<div class="foot pad">
+<ul class="lg" id="lg"></ul>
+<p class="note" id="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" id="eye"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 3.5l16 17"/></svg><span id="nt"></span></p>
+</div>
+</main>
+<main class="msg gd pad" id="gd" hidden>
+<p class="gid"><span id="gidl"></span><b id="gidv"></b></p>
+<h1 class="cond" id="gh"></h1>
+<p id="gp"></p>
+<p class="gst" id="gst"><span id="gs"></span></p>
+<button class="tap" id="gb" type="button"><span id="gbl"></span></button>
+</main>
+<main class="msg pad" id="msg" hidden>
+<div class="mk" aria-hidden="true"><i class="c k0"><b class="f"></b><b class="s">M</b></i><i class="c k1"><b class="f"></b><b class="s">E</b></i><i class="c k2"><b class="f"></b><b class="s">S</b></i><i class="c k3"><b class="f"></b><b class="s">A</b></i></div>
+<h1 class="cond" id="mh"></h1>
+<p id="mp"></p>
+<button class="btn" id="mb" type="button" hidden></button>
+</main>
+<noscript><main class="msg pad"><h1 class="cond">Mesa</h1><p>Χρειάζεται JavaScript. / JavaScript is needed.</p></main></noscript>
+<div id="ms" aria-hidden="true"></div>
+
+<script id="keylink-codec">
+// Key link v1 decoder (docs/keylink-format.md). No DOM: tools/codec-test.mjs runs this block alone.
+// decode(text) → {ok, payload | error}. Order: empty, malformed, version, checksum, fields in order.
+var KeyLink = (function () {
+"use strict";
+var ALPHABET = "ACDEFGHJKMNPQRTUVWXY2346789";
+var KINDS = ["orange", "purple", "neutral", "trap"];
+var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+var SYMBOLS = [""];
+var i;
+for (i = 0x391; i <= 0x3A1; i++) SYMBOLS.push(String.fromCharCode(i));
+for (i = 0x3A3; i <= 0x3AB; i++) SYMBOLS.push(String.fromCharCode(i));
+SYMBOLS.push(" ", "-");
+function fail(error) { return { ok: false, error: error }; }
+function base64url(text) {
+  if (text.length % 4 === 1) return null;
+  var out = [], acc = 0, bits = 0;
+  for (var j = 0; j < text.length; j++) {
+    var v = B64.indexOf(text.charAt(j));
+    if (v < 0) return null;
+    acc = (acc << 6) | v;
+    bits += 6;
+    if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); acc &= (1 << bits) - 1; }
+  }
+  return out;
+}
+// Strict UTF-8 (no overlongs, surrogates or code points above U+10FFFF); a BOM is kept.
+function utf8(b, p, end) {
+  var s = "";
+  while (p < end) {
+    var c = b[p++], need, cp, lo = 0x80, hi = 0xBF;
+    if (c < 0x80) { s += String.fromCharCode(c); continue; }
+    if (c >= 0xC2 && c <= 0xDF) { need = 1; cp = c & 0x1F; }
+    else if (c >= 0xE0 && c <= 0xEF) { need = 2; cp = c & 0x0F; if (c === 0xE0) lo = 0xA0; if (c === 0xED) hi = 0x9F; }
+    else if (c >= 0xF0 && c <= 0xF4) { need = 3; cp = c & 0x07; if (c === 0xF0) lo = 0x90; if (c === 0xF4) hi = 0x8F; }
+    else return null;
+    for (var k = 0; k < need; k++) {
+      if (p >= end) return null;
+      var x = b[p++];
+      if (x < lo || x > hi) return null;
+      lo = 0x80; hi = 0xBF;
+      cp = (cp << 6) | (x & 0x3F);
+    }
+    s += String.fromCodePoint(cp);
+  }
+  return s;
+}
+function decode(input) {
+  var text = input == null ? "" : String(input);
+  if (text.charAt(0) === "#") text = text.slice(1);
+  if (text === "") return fail("empty");
+  var b = base64url(text);
+  if (!b) return fail("malformed");
+  if (b[0] !== 1) return fail("unsupportedVersion");
+  var n = b.length;
+  if (n < 3) return fail("truncated");
+  var s1 = 0, s2 = 0, j, k;
+  for (j = 0; j < n - 2; j++) { s1 = (s1 + b[j]) % 255; s2 = (s2 + s1) % 255; }
+  if (b[n - 2] !== s2 || b[n - 1] !== s1) return fail("checksum");
+  var end = n - 2, p = 1;
+  if (p + 1 > end) return fail("truncated");
+  var mode = b[p++];
+  if (mode > 1) return fail("invalidMode");
+  if (p + 4 > end) return fail("truncated");
+  var id = "";
+  for (j = 0; j < 4; j++) {
+    var ch = String.fromCharCode(b[p + j]);
+    if (ALPHABET.indexOf(ch) < 0) return fail("invalidBoardID");
+    id += ch;
+  }
+  p += 4;
+  if (p + 1 > end) return fail("truncated");
+  var len = b[p++];
+  if (len < 1 || len > 8) return fail("invalidLanguage");
+  if (p + len > end) return fail("truncated");
+  var language = "";
+  for (j = 0; j < len; j++) {
+    var c = b[p + j];
+    if (!(c === 45 || (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122))) return fail("invalidLanguage");
+    language += String.fromCharCode(c);
+  }
+  p += len;
+  var payload = { version: 1, mode: mode ? "board" : "key", boardID: id, language: language };
+  if (mode === 0) {
+    if (p + 1 > end) return fail("truncated");
+    var team = b[p++];
+    if (team > 1) return fail("invalidTeam");
+    if (p + 7 > end) return fail("truncated");
+    var kinds = [], count = [0, 0, 0, 0];
+    for (j = 0; j < 25; j++) {
+      k = (b[p + (j >> 2)] >> (6 - 2 * (j & 3))) & 3;
+      kinds.push(KINDS[k]);
+      count[k]++;
+    }
+    if ((b[p + 6] & 63) || count[team] !== 9 || count[1 - team] !== 8 || count[2] !== 7 || count[3] !== 1) return fail("invalidKinds");
+    p += 7;
+    payload.startingTeam = KINDS[team];
+    payload.kinds = kinds;
+  }
+  if (p + 1 > end) return fail("truncated");
+  var enc = b[p++];
+  if (enc > 1) return fail("invalidEncoding");
+  var words = [];
+  if (enc === 0) {
+    var bit = p * 8, endBit = end * 8, word = "";
+    while (words.length < 25) {
+      if (bit + 5 > endBit) return fail("truncated");
+      var sym = 0;
+      for (k = 0; k < 5; k++, bit++) sym = (sym << 1) | ((b[bit >> 3] >> (7 - (bit & 7))) & 1);
+      if (sym === 0) {
+        if (!word) return fail("invalidWord");
+        words.push(word);
+        word = "";
+      } else if (sym > 28) return fail("invalidWord");
+      else word += SYMBOLS[sym];
+    }
+    if (bit & 7) {
+      if (b[bit >> 3] & (0xFF >> (bit & 7))) return fail("invalidWord");
+      bit += 8 - (bit & 7);
+    }
+    p = bit >> 3;
+  } else {
+    for (j = 0; j < 25; j++) {
+      if (p + 1 > end) return fail("truncated");
+      var size = b[p++];
+      if (size === 0) return fail("invalidWord");
+      if (p + size > end) return fail("truncated");
+      var w = utf8(b, p, p + size);
+      if (w === null) return fail("invalidWord");
+      words.push(w);
+      p += size;
+    }
+  }
+  if (p < end) return fail("trailingBytes");
+  payload.encoding = enc;
+  payload.words = words;
+  return { ok: true, payload: payload };
+}
+return { decode: decode, KINDS: KINDS };
+})();
+</script>
+<script>
+(function () {
+"use strict";
+var d = document, KINDS = KeyLink.KINDS;
+function $(id) { return d.getElementById(id); }
+var T = {
+  el: {
+    key: "Κλειδί για αρχηγούς", board: "Ταμπλό",
+    hint: "Ίδιο με αυτό στο κινητό του τραπεζιού; Αν όχι, σκάναρε το νέο QR.",
+    starts: ["Ξεκινάει: ", ""], cards: "κάρτες",
+    kinds: ["Πορτοκαλί", "Μωβ", "Ουδέτερη", "Παγίδα"],
+    note: "Μη δείξεις την οθόνη σε όσους μαντεύουν.",
+    cover: ["Μόνο για αρχηγούς!", "Γύρνα το κινητό προς το μέρος σου, να μη βλέπουν οι άλλοι.", "Το κλειδί είναι κρυμμένο", "Πάτα για να δεις το κλειδί"],
+    snap: "Στιγμιότυπο: δεν ενημερώνεται όταν ανοίγετε κάρτες.",
+    rot: "Γύρνα το ταμπλό 180°", list: "Κάρτες", legend: "Υπόμνημα",
+    empty: ["Σκάναρε το QR στο Mesa", "Το κλειδί και το ταμπλό ανοίγουν από το QR που δείχνει η εφαρμογή Mesa στο κινητό του τραπεζιού."],
+    bad: ["Το QR δεν διαβάστηκε σωστά", "Σκάναρέ το ξανά από το κινητό του τραπεζιού."],
+    ver: ["Χρειάζεται ενημέρωση", "Το QR είναι από άλλη έκδοση του Mesa. Ενημέρωσε την εφαρμογή στο κινητό του τραπεζιού ή ανανέωσε τη σελίδα.", "Ανανέωση σελίδας"]
+  },
+  en: {
+    key: "Clue-giver key", board: "Board",
+    hint: "Same as the phone on the table shows? If not, scan the new QR.",
+    starts: ["", " starts"], cards: "cards",
+    kinds: ["Orange", "Purple", "Neutral", "Trap"],
+    note: "Don’t show this screen to anyone guessing.",
+    cover: ["Clue-givers only!", "Turn the phone towards you so the others can’t see.", "The key is hidden", "Tap to see the key"],
+    snap: "Snapshot: it doesn’t update when cards are revealed.",
+    rot: "Rotate board 180°", list: "Cards", legend: "Legend",
+    empty: ["Scan the QR in Mesa", "The key and the board open from the QR that the Mesa app shows on the phone on the table."],
+    bad: ["The QR didn’t scan correctly", "Scan it again from the phone on the table."],
+    ver: ["Update needed", "This QR is from another version of Mesa. Update the app on the phone on the table, or reload this page.", "Reload page"]
+  }
+};
+// UI language: Greek if the browser prefers it to English, else English. ?lang= is for tests.
+var lang = (/[?&]lang=(el|en)\b/.exec(location.search) || [])[1];
+(navigator.languages || [navigator.language]).forEach(function (l) {
+  l = String(l).toLowerCase().split("-")[0];
+  if (!lang && (l === "el" || l === "en")) lang = l;
+});
+var t = T[lang || "en"];
+d.documentElement.lang = lang || "en";
+function store(v) { try { return v == null ? sessionStorage.getItem("mesa.rot") : sessionStorage.setItem("mesa.rot", v); } catch (e) { return null; } }
+function node(tag, cls, text, parent) {
+  var e = d.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return parent ? parent.appendChild(e) : e;
+}
+var app = $("app"), stage = $("stage"), board = $("board"), grid = $("grid"), ms = $("ms"), rot = $("rot"), guard = $("gd");
+// The cover's icons are the note's eye: crossed out on the status line, open on the button.
+[["gst", 1], ["gb", 0]].forEach(function (a) {
+  var icon = $("eye").cloneNode(true);
+  icon.removeAttribute("id");
+  if (!a[1]) icon.removeChild(icon.lastChild);
+  $(a[0]).prepend(icon);
+});
+var cur = null, cards = [], lock = null, side = matchMedia("(min-aspect-ratio: 6/5)");
+var rotated = store() === "1" || /[?&]rot=1\b/.test(location.search);
+// The width ladder uses SF's width axis through font-stretch when this browser maps it.
+var probe = node("span", null, "ΨΥΧΑΓΩΓΙΑ", ms);
+probe.style.fontSize = "40px";
+var wide = probe.getBoundingClientRect().width;
+probe.style.fontStretch = "50%";
+var WIDTHS = probe.getBoundingClientRect().width < wide * 0.9 ? [100, 75, 50] : [100];
+function setRot(on, animate) {
+  rotated = on;
+  if (!animate) app.classList.add("still");
+  board.classList.toggle("flip", on);
+  rot.setAttribute("aria-pressed", on);
+  if (!animate) { void board.offsetWidth; app.classList.remove("still"); }
+}
+rot.onclick = function () { setRot(!rotated, true); store(rotated ? "1" : "0"); };
+rot.setAttribute("aria-label", rot.title = t.rot);
+function wake() {
+  if (lock || !cur || d.visibilityState !== "visible" || !navigator.wakeLock) return;
+  navigator.wakeLock.request("screen").then(function (l) {
+    lock = l;
+    l.onrelease = function () { lock = null; };
+  }, function () {});
+}
+d.addEventListener("visibilitychange", wake);
+d.addEventListener("pointerdown", wake, { passive: true });
+function message(error) {
+  cur = null;
+  if (lock) lock.release().catch(function () {});
+  var m = error === "empty" ? t.empty : error === "unsupportedVersion" ? t.ver : t.bad, b = $("mb");
+  $("mh").textContent = m[0];
+  $("mp").textContent = m[1];
+  b.hidden = !m[2];
+  b.textContent = m[2] || "";
+  b.onclick = function () { location.reload(); };
+  d.title = "Mesa";
+  app.hidden = guard.hidden = true;
+  $("msg").hidden = false;
+}
+// Key mode opens covered on every load, as the app's key cover: nothing of the key (grid, starting
+// team, colours) is in the page until the tap. The board ID isn't secret and helps check the board.
+function cover(p) {
+  cur = null;
+  if (lock) lock.release().catch(function () {});
+  app.hidden = $("msg").hidden = true;
+  grid.textContent = $("lg").textContent = $("st").textContent = ms.textContent = "";
+  d.title = t.key + " · Mesa";
+  $("gidl").textContent = t.board;
+  $("gidv").textContent = p.boardID;
+  $("gh").textContent = t.cover[0];
+  $("gp").textContent = t.cover[1];
+  $("gs").textContent = t.cover[2];
+  $("gbl").textContent = t.cover[3];
+  $("gb").onclick = function () {
+    guard.hidden = true;
+    show(p);
+    $("h").focus({ preventScroll: true });
+  };
+  guard.hidden = false;
+}
+function show(p) {
+  cur = p;
+  var key = p.mode === "key", team = p.startingTeam === "purple" ? 1 : 0, i, s = $("st"), lg = $("lg");
+  app.classList.toggle("bm", !key);
+  d.title = (key ? t.key : t.board) + " · Mesa";
+  $("h").textContent = key ? t.key : t.board;
+  $("idl").textContent = t.board + " ";
+  $("bid").textContent = p.boardID;
+  $("hint").textContent = t.hint;
+  $("starts").className = "starts pad t" + team;
+  $("starts").hidden = lg.hidden = !key;
+  $("eye").style.display = key ? "" : "none";
+  board.className = key ? "board band t" + team : "board plain";
+  s.textContent = lg.textContent = grid.textContent = ms.textContent = "";
+  node("span", null, t.starts[0], s);
+  node("b", null, t.kinds[team], s);
+  node("span", null, t.starts[1], s);
+  $("psw").className = "sw k" + team;
+  $("pc").textContent = t.cards;
+  grid.setAttribute("aria-label", t.list);
+  lg.setAttribute("aria-label", t.legend);
+  for (i = 0; key && i < 4; i++) {
+    var item = node("li", null, null, lg);
+    node("i", "sw k" + i, null, item);
+    node("span", null, t.kinds[i], item);
+    node("b", null, [team ? 8 : 9, team ? 9 : 8, 7, 1][i], item);
+  }
+  $("nt").textContent = key ? t.note : t.snap;
+  // Key cards: the kind's pattern over a word strip; screen readers hear «ΚΑΦΕΣ, Πορτοκαλί».
+  cards = [];
+  for (i = 0; i < 25; i++) {
+    var li = node("li", "c", null, grid), w = node("span", "w", p.words[i]), k = KINDS.indexOf(p.kinds && p.kinds[i]);
+    w.lang = p.language;
+    if (key) {
+      li.className = "c k" + k;
+      var label = node("span", "vh", null, li);
+      node("span", null, p.words[i], label).lang = p.language;
+      label.appendChild(d.createTextNode(", " + t.kinds[k]));
+      node("span", "f", null, li);
+      node("span", "s", null, li).appendChild(w).setAttribute("aria-hidden", "true");
+    } else li.appendChild(w);
+    cards.push(w);
+    node("span", null, p.words[i], ms);
+  }
+  $("msg").hidden = guard.hidden = true;
+  app.hidden = false;
+  setRot(rotated, false);
+  layout();
+  wake();
+}
+// Each word takes the first rung that fits: standard, condensed, compressed, then compressed down to
+// 11px. Past that it is narrowed with scaleX: never smaller, truncated or wrapped.
+function fit(base, maxW) {
+  var spans = ms.children, out = [], rungs = [], todo = [], i;
+  WIDTHS.forEach(function (w) { rungs.push([base, w]); });
+  for (i = base - 1; i >= 11; i--) rungs.push([i, WIDTHS[WIDTHS.length - 1]]);
+  for (i = 0; i < spans.length; i++) todo.push(i);
+  rungs.forEach(function (r, n) {
+    todo.forEach(function (j) { spans[j].style.fontSize = r[0] + "px"; spans[j].style.fontStretch = r[1] + "%"; });
+    todo = todo.filter(function (j) {
+      var x = Math.ceil(spans[j].getBoundingClientRect().width);
+      if (x > maxW && n < rungs.length - 1) return true;
+      out[j] = [r[0], r[1], Math.min(1, maxW / x)];
+    });
+  });
+  return out;
+}
+function layout() {
+  if (!cur) return;
+  var key = cur.mode === "key", isSide = side.matches, W = stage.clientWidth, large = W >= 640;
+  var gap = large ? 8 : 4, pd = key ? (large ? 6 : 4) : 0;
+  var bx = key ? (large ? 16 : 8) : isSide ? 0 : large ? 24 : 12, by = key ? (large ? 20 : 12) : (large ? 12 : 4);
+  var fx = 2 * (bx + pd) + 4 * gap, fy = 2 * (by + pd) + 4 * gap, lo = key ? 0.62 : 0.5, hi = key ? 1.25 : 1.4;
+  var cw = Math.min(large ? 210 : 150, Math.floor((W - fx) / 5));
+  stage.style.minHeight = isSide ? "" : Math.ceil(5 * cw * lo + fy) + "px";
+  var ch = Math.min(Math.floor((stage.clientHeight - fy) / 5), Math.floor(cw * hi));
+  if (ch < cw * lo) { if (isSide) cw = Math.floor(ch / lo); else ch = Math.ceil(cw * lo); }
+  var sh = key ? Math.max(24, Math.min(64, Math.round(ch * 0.36))) : 0;
+  var base = Math.max(11, Math.min(44, Math.floor(key ? Math.min(cw * 0.22, sh * 0.6) : Math.min(cw * 0.235, ch * 0.3))));
+  var v = { cw: cw, ch: ch, gap: gap, pd: pd, bx: bx, by: by, bp: large ? 13 : 9, p: Math.max(5, Math.round(cw / 9)), sh: sh, r: large ? 6 : 4, rule: large ? 3 : 2 };
+  for (var n in v) board.style.setProperty("--" + n, v[n] + "px");
+  board.style.width = 5 * cw + fx + "px";
+  board.style.height = 5 * ch + fy + "px";
+  var res = fit(base, cw - 2 * ((cw >= 120 ? 6 : 5) + (key ? 0 : 1)));
+  cards.forEach(function (w, i) { var r = res[i], s = w.style; s.fontSize = r[0] + "px"; s.fontStretch = r[1] + "%"; s.transform = r[2] < 1 ? "scaleX(" + r[2] + ")" : ""; });
+  if (scrollX < 0) scrollTo(0, scrollY);
+}
+var queued = 0;
+function render() {
+  try {
+    var r = KeyLink.decode(location.hash);
+    if (!r.ok) message(r.error);
+    else if (r.payload.mode === "key") cover(r.payload);
+    else show(r.payload);
+  } catch (e) { message("malformed"); }
+}
+addEventListener("hashchange", render);
+// Back from the back-forward cache counts as a load too: covered again.
+addEventListener("pageshow", function (e) { if (e.persisted) render(); });
+render();
+// Lay out again when the stage resizes, window resize or not (Safari's bars settle after load).
+new ResizeObserver(function () { queued = queued || requestAnimationFrame(function () { queued = 0; layout(); }); }).observe(stage);
+})();
+</script>
+</body>
+</html>
